@@ -25,7 +25,7 @@ public class DetailsService implements UserDetailsService {
         ir.intellij.jwtcw.model.User u = userRepository.findByUsername(username);
 
         SimpleGrantedAuthority authority =
-                new SimpleGrantedAuthority(u.getUsername());
+                new SimpleGrantedAuthority(u.getRole().toString());
 
         return new org.springframework.security.core.userdetails.User(
                 u.getUsername(),

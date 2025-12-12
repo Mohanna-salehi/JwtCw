@@ -3,11 +3,13 @@ package ir.intellij.jwtcw.controller;
 import ir.intellij.jwtcw.dto.AuthRequest;
 import ir.intellij.jwtcw.dto.AuthResponse;
 import ir.intellij.jwtcw.dto.RegisterRequest;
+import ir.intellij.jwtcw.model.Post;
 import ir.intellij.jwtcw.model.User;
 import ir.intellij.jwtcw.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -37,6 +39,7 @@ public class AuthController {
         AuthResponse login = userService.login(request);
         return ResponseEntity.ok(login);
     }
+
 
 }
 
